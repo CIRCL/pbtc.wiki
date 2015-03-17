@@ -10,7 +10,7 @@ Passive Bitcoin uses the concept of "Clean Architecture", as outlined in [this b
 * Node
 
 ## Server
-*Node
+* Node
 
 # Use Cases
 
