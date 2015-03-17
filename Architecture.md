@@ -3,13 +3,14 @@ Passive Bitcoin uses the approach of "Clean Architecture", as outlined in (this 
 # Domain
 
 ## Peer
-* Incoming Connection
-* Outgoing Connection
-* Incoming Message
-* Outgoing Message
-* Incoming Disconnection
-* Outgoing Disconnection
+* Connect
+* Receive
+* Send
+* Disconnect
 
+## Server
+* Start
+* Stop
 
 # Use Cases
 
