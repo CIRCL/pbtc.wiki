@@ -2,15 +2,15 @@ Passive Bitcoin uses the concept of "Clean Architecture", as outlined in [this b
 
 # Domain
 
+## Node
+* IP
+* Port
+
 ## Peer
-* Connect
-* Receive
-* Send
-* Disconnect
+* Node
 
 ## Server
-* Start
-* Stop
+*Node
 
 # Use Cases
 
