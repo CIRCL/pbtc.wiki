@@ -57,20 +57,17 @@ Text | Double quote surrounded text string of the alert comment.
 A block record contains a block header sub-message containing the block details, as well as a list of all transactions confirmed by this block. With transaction numbers sometimes reaching several thousand, it can grow rather large in size. The corresponding command string is "block".
 
 **Line 1**
-
 Description | Comments
 -------------|-----------
 Header | Header with "block" command string. See header description.
 Number of Transactions | The number of transactions following the block header.
 
 **Line 2**
-
 Description | Comments
 -------------|-----------
 Block Header | Block header containing hash and other details. See block header sub-record description.
 
 **Line 3**
-
 Description | Comments
 -------------|-----------
 Transaction 1 | First transaction confirmed in the block. See transaction record description.
@@ -78,7 +75,37 @@ Transaction 1 | First transaction confirmed in the block. See transaction record
 **...**
 
 **Line n+2**
-
 Description | Comments
 -------------|-----------
-Transaction n | Last transaction confirmed in the block. See transaction record description
+Transaction n | Last transaction confirmed in the block. See transaction record description.
+
+
+### Filter Add Record
+
+**Line 1**
+Description | Comments
+-|-
+Header | Header with "filteradd" command string. See header description.
+
+
+### Filter Clear Record
+
+**Line 1**
+Description | Comments
+-|-
+Header | Header with "filterclear" command string. See header description.
+
+
+### Filter Load Record
+
+**Line 1**
+Description | Comments
+-|-
+Header | Header with "filterload" command string. See header description.
+
+### Get Address Record
+
+**Line 1**
+Description | Comments
+-|-
+Header | Header with the "getaddr" command string. See header description.
