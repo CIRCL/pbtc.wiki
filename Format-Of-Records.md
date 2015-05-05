@@ -11,7 +11,7 @@ A sub-record is a record which only represents part of a received message. Examp
 ### Generic Header
 
 Description | Comments
--|-
+--|--
 Date | Date in YYYY-MM-DD format.
 Time | Time in hh:mm:ss.sssssssss format.
 Offset | Offset from the given timezone in ±hhmm format.
