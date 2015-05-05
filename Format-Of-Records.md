@@ -20,14 +20,63 @@ Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the
 Local Address  | Local TCP address in IP:port format. IPv6 are in the [IPv6]:port format.
 Command        | The record type given by the message command as defined in the Bitcoin protocol.
 
-### Version Record
+### Address Record
 
-A version record has the "version" command string.
+An address message provides the peer with a number of TCP addresses for other Bitcoin peers. It can contain anywhere between 1 and 1000 adresses. The corresponding command string is "addr".
+
+** Line 1 **
 
 Description | Comments
 -------------|--------------
-Header | See header description.
+Header | Header with "addr" command string. See header description.
 Number of Addresses | Number of addresses received, from 1-1000 (protocol maximum).
 Address 1 | First address in IP:port format. IPv6 addresses are in the [IPv6]:port format. 
 ... | ...
 Address n | Last address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
+
+
+### Alert Record
+
+An alert message carries an alert signed by a core Bitcoin developer to the relevant nodes. As our client does not contain the key for signature verification, this is not done. The corresponding command string is "alert".
+
+** Line 1 **
+
+Description | Comments
+-----------|------------
+Header | Header with "alert" command string. See header description.
+ID | Alert ID for later cancellation.
+Text | Double quote surrounded text string of the alert comment.
+Expire | UNIX timestamp of the alert expiration.
+Cancel | If the alert cancels a previous alert, this gives the ID.
+Minimum Version | Lowest Bitcoin Protocol Version affected by the alert.
+Maximum Version | Highest Bitcoin Protocol Version affected by the alert.
+
+
+### Block Record
+
+A block record contains a block header sub-message containing the block details, as well as a list of all transactions confirmed by this block. With transaction numbers sometimes reaching several thousand, it can grow rather large in size. The corresponding command string is "block".
+
+**Line 1 **
+
+Description | Comments
+--------------------------
+Header | Header with "block" command string. See header description.
+Number of Transactions | The number of transactions following the block header.
+
+** Line 2 **
+
+Description | Comments
+-----------------------
+Block Header | Block header containing hash and other details. See block header sub-record description.
+
+** Line 3 **
+
+Description | Comments
+------------------------
+Transaction 1 | First transaction confirmed in the block. See transaction record description.
+
+** Line n+2 **
+
+Description | Comments
+-----------------------
+Transaction n | Last transaction confirmed in the block. See transaction record description
