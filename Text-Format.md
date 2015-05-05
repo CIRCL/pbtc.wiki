@@ -133,3 +133,29 @@ Block Locator Hash 1 | First block locator hash.
 ... | ...
 Block Locator Hash N | Last block locator hash.
 
+
+## Get Data Record
+
+A get data message requests a number of inventory items from the peer. These items can be transactions, blocks or block headers. The list is the same as an inventory message advertising known items.
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "getdata" command string. See header description.
+Number of Items | Number of inventory items requested.
+
+**Line 2**
+
+Description | Comments
+Inventory 1 Type | The type of the first inventory item being requested. Can be error, tx, block or filtered_block.
+Inventory 1 Hash | The hash of the first inventory item being requested.
+
+**...**
+
+**Line N+2**
+
+Description | Comments
+---|---
+Inventory N Type | The type of the last inventory type being requested. Can be error, tx, block or filtered_block.
+Inventory N Hash | The hash of the last inventory item being requested.
