@@ -84,7 +84,7 @@ Description | Comments
 Transaction N | Last transaction confirmed in the block. See transaction record description.
 
 
-## Filter Add Record
+## FilterAdd Record
 
 **Line 1**
 
@@ -93,7 +93,7 @@ Description | Comments
 Header | Header with "filteradd" command string. See header description.
 
 
-## Filter Clear Record
+## FilterClear Record
 
 **Line 1**
 
@@ -102,7 +102,7 @@ Description | Comments
 Header | Header with "filterclear" command string. See header description.
 
 
-## Filter Load Record
+## FilterLoad Record
 
 **Line 1**
 
@@ -111,7 +111,7 @@ Description | Comments
 Header | Header with "filterload" command string. See header description.
 
 
-## Get Address Record
+## GetAddress Record
 
 **Line 1**
 
@@ -120,7 +120,7 @@ Description | Comments
 Header | Header with the "getaddr" command string. See header description.
 
 
-## Get Blocks Record
+## GetBlocks Record
 
 **Line 1**
 
@@ -134,7 +134,7 @@ Block Locator Hash 1 | First block locator hash.
 Block Locator Hash N | Last block locator hash.
 
 
-## Get Data Record
+## GetData Record
 
 A get data message requests a number of inventory items from the peer. These items can be transactions, blocks or block headers. The list is the same as an inventory message advertising known items.
 
@@ -149,8 +149,7 @@ Number of Items | Number of inventory items requested.
 
 Description | Comments
 ---|---
-Inventory 1 Type | The type of the first inventory item being requested. Can be error, tx, block or filtered_block.
-Inventory 1 Hash | The hash of the first inventory item being requested.
+Item 1 | First inventory item being requested. See item sub-record for details.
 
 **...**
 
@@ -158,11 +157,10 @@ Inventory 1 Hash | The hash of the first inventory item being requested.
 
 Description | Comments
 ---|---
-Inventory N Type | The type of the last inventory type being requested. Can be error, tx, block or filtered_block.
-Inventory N Hash | The hash of the last inventory item being requested.
+Item N | Last inventory item being requested. See item sub-record for details.
 
 
-## Get Headers Record
+## GetHeaders Record
 
 **Line 1**
 
@@ -250,3 +248,14 @@ Item 1 | The first inventory item of the collection. See item sub-record for det
 Description | Comments
 ---|---
 Item N | The last inventory item of the collection. See item sub-record for details.
+
+
+## Item Sub-Record
+
+Description | Comments
+---|---
+Item Type | The type of this inventory item. Can be error, tx, block or block_hash.
+Item Hash | The hash of this inventory item.
+
+
+## MemPool Record
