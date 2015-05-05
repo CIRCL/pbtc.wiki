@@ -45,11 +45,11 @@ Description | Comments
 -------------|-----------
 Header | Header with "alert" command string. See header description.
 ID | Alert ID for later cancellation.
-Text | Double quote surrounded text string of the alert comment.
-Expire | UNIX timestamp of the alert expiration.
 Cancel | If the alert cancels a previous alert, this gives the ID.
+Expire | UNIX timestamp of the alert expiration.
 Minimum Version | Lowest Bitcoin Protocol Version affected by the alert.
 Maximum Version | Highest Bitcoin Protocol Version affected by the alert.
+Text | Double quote surrounded text string of the alert comment.
 
 
 ### Block Record
