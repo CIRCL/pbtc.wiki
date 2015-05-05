@@ -160,3 +160,17 @@ Description | Comments
 ---|---
 Inventory N Type | The type of the last inventory type being requested. Can be error, tx, block or filtered_block.
 Inventory N Hash | The hash of the last inventory item being requested.
+
+
+## Get Headers Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with the "getheaders" command string. See header description.
+Stop Hash | Hash to stop at in hexadecimal format.
+Number of Hashes | The number of block locator hashes to search for.
+Block Locator Hash 1 | The first block locator hash to look for.
+... | ...
+Block Locator Hash N | The last block locator hash to look for.
