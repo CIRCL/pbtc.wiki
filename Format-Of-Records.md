@@ -1,10 +1,10 @@
 #Text Format
 
-The text format for a record is usually a one-line entry with spaces as separator between the items, optionally followed by a number of lines for related sub-records.
+The text format for a record is usually a one-line entry using spaces as separator between items. It is optionally followed by a number of lines for the connected sub-records. If this number is variable, it will be indicated in the main record.
 
-Main records are directly related to a received message and describe the message meta-data before the actual message content. They always start with a timestamp of the record, followed by the remote TCP address, the local TCP address and the message type.
+Main records are directly related to a received message and describe the message meta-data before the actual message content. They always start with a timestamp of the record, followed by the remote TCP address, the local TCP address and the message type. They are then followed by the remaining information items.
 
-A space character is inserted as separator between the items. The timestamp is usually followed by the remote IP/port, the local IP/port and the message type.
+A sub-record is a record that does not represent the entirety of a received message, but only a part of it. Examples are inventory items, transaction inputs and outputs or block headers. They are located directly below their respective main records, usually one per line.
 
 ## Main Record Header
 
