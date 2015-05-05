@@ -154,7 +154,7 @@ Inventory 1 Hash | The hash of the first inventory item being requested.
 
 **...**
 
-**Line N+2**
+**Line N+1**
 
 Description | Comments
 ---|---
