@@ -219,8 +219,34 @@ Header N | Last header of the message. See header sub-record description.
 
 An input is, as per Bitcoin protocol, always the output of a previous transaction. The first outputs in a chain are always outputs from a freshly mined block. They have no inputs and as such, the chain always starts with outputs. In a transaction, an input is simply a reference to the output of a preceding transaction.
 
+**Line 1**
+
 Description | Comments
 ---|---
 Transaction Hash | The hash of the preceding transaction containing the output.
 Output Index | The index of the output in the preceding transaction.
-Input Sequence | The sequence of the input. This is not used as of now, but could be used to replace inputs/transactions in the future.
+Input Sequence | The sequence of the input. This is not used as of now, but could be used to replace inputs/transactions before they are mined in the future.
+
+
+## Inventory Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with the "inv" command string. See header description for details.
+Inventory Length | The number of items in this inventory message.
+
+**Line 2**
+
+Description | Comments
+---|---
+Item 1 | The first inventory item of the collection. See item sub-record for details.
+
+**...**
+
+**Line N+1**
+
+Description | Comments
+---|---
+Item N | The last inventory item of the collection. See item sub-record for details.
