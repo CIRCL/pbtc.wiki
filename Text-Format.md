@@ -313,3 +313,26 @@ Number of public keys | The number of public keys associated with the output. No
 Address 1 | The address associated with the first public key.
 ... | ...
 Address N | The address associated with the last public key.
+
+
+## Ping Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with the "ping" command string.
+Nonce | Nonce associated with this host (if static) or random nonce.
+
+
+## Pong Record
+
+**Line 2**
+
+Description | Comments
+---|---
+Header | Header with the "pong" command string.
+Nonce | Nonce associated with the previous ping (if conforming) or random nonce.
+
+
+## Reject Record
