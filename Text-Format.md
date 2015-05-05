@@ -104,6 +104,7 @@ Header | Header with "filterclear" command string. See header description.
 ### Filter Load Record
 
 **Line 1**
+
 Description | Comments
 ---|---
 Header | Header with "filterload" command string. See header description.
