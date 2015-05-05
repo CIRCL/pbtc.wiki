@@ -1,14 +1,12 @@
-#Text Format
-
 The text format for a record is usually a one-line entry using spaces as separator between items. It is optionally followed by a number of lines for relevant sub-records. If their number is variable, the count is indicated in the main record.
 
 Main records represent a received message and describe the message meta-data before the actual message content. They always start with a timestamp of the record, followed by the remote TCP address, the local TCP address and the message type. The subsequent items provide information about the message content.
 
 A sub-record is a record which only represents part of a received message. Examples are inventory items, transaction inputs & outputs or block headers. They are located directly below their respective main record, one per line. They don't present the common main record header.
 
-## Main Records
+# Main Records
 
-### Generic Header
+## Generic Header
 
 Description | Comments
 ---|---
@@ -20,7 +18,7 @@ Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the
 Local Address | Local TCP address in IP:port format. IPv6 are in the [IPv6]:port format.
 Command | The record type given by the message command as defined in the Bitcoin protocol.
 
-### Address Record
+## Address Record
 
 An address message provides the peer with a number of TCP addresses for other Bitcoin peers. It can contain anywhere between 1 and 1000 adresses. The corresponding command string is "addr".
 
@@ -35,7 +33,7 @@ Address 1 | First address in IP:port format. IPv6 addresses are in the [IPv6]:po
 Address n | Last address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
 
 
-### Alert Record
+## Alert Record
 
 An alert message carries an alert signed by a core Bitcoin developer to the relevant nodes. As our client does not contain the key for signature verification, this is not done. The corresponding command string is "alert".
 
@@ -52,7 +50,7 @@ Maximum Version | Highest Bitcoin Protocol Version affected by the alert.
 Text | Double quote surrounded text string of the alert comment.
 
 
-### Block Record
+## Block Record
 
 A block record contains a block header sub-message containing the block details, as well as a list of all transactions confirmed by this block. With transaction numbers sometimes reaching several thousand, it can grow rather large in size. The corresponding command string is "block".
 
@@ -83,7 +81,7 @@ Description | Comments
 Transaction n | Last transaction confirmed in the block. See transaction record description.
 
 
-### Filter Add Record
+## Filter Add Record
 
 **Line 1**
 
@@ -92,7 +90,7 @@ Description | Comments
 Header | Header with "filteradd" command string. See header description.
 
 
-### Filter Clear Record
+## Filter Clear Record
 
 **Line 1**
 
@@ -101,7 +99,7 @@ Description | Comments
 Header | Header with "filterclear" command string. See header description.
 
 
-### Filter Load Record
+## Filter Load Record
 
 **Line 1**
 
@@ -109,7 +107,7 @@ Description | Comments
 ---|---
 Header | Header with "filterload" command string. See header description.
 
-### Get Address Record
+## Get Address Record
 
 **Line 1**
 
