@@ -24,7 +24,7 @@ Command        | The record type given by the message command as defined in the 
 
 An address message provides the peer with a number of TCP addresses for other Bitcoin peers. It can contain anywhere between 1 and 1000 adresses. The corresponding command string is "addr".
 
-#### Line 1
+**Line 1**
 
 Description | Comments
 -------------|--------------
@@ -39,7 +39,7 @@ Address n | Last address in IP:port format. IPv6 addresses are in the [IPv6]:por
 
 An alert message carries an alert signed by a core Bitcoin developer to the relevant nodes. As our client does not contain the key for signature verification, this is not done. The corresponding command string is "alert".
 
-** Line 1 **
+**Line 1**
 
 Description | Comments
 -----------|------------
@@ -56,26 +56,26 @@ Maximum Version | Highest Bitcoin Protocol Version affected by the alert.
 
 A block record contains a block header sub-message containing the block details, as well as a list of all transactions confirmed by this block. With transaction numbers sometimes reaching several thousand, it can grow rather large in size. The corresponding command string is "block".
 
-**Line 1 **
+**Line 1**
 
 Description | Comments
 --------------------------
 Header | Header with "block" command string. See header description.
 Number of Transactions | The number of transactions following the block header.
 
-** Line 2 **
+**Line 2**
 
 Description | Comments
 -----------------------
 Block Header | Block header containing hash and other details. See block header sub-record description.
 
-** Line 3 **
+**Line 3**
 
 Description | Comments
 ------------------------
 Transaction 1 | First transaction confirmed in the block. See transaction record description.
 
-** Line n+2 **
+**Line n+2**
 
 Description | Comments
 -----------------------
