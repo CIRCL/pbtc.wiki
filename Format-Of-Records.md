@@ -8,7 +8,7 @@ A space character is inserted as separator between the items. The timestamp is u
 
 ## Main Record Header
 
-:Length: | Description | Comments
+Length | Description | Comments
 ---------|-------------|-----------
 10           |  Date           | Date in YYYY-MM-DD format.
 18           |  Time           | Time in hh:mm:ss.sssssssss format.
