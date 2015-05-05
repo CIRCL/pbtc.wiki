@@ -252,6 +252,8 @@ Item N | The last inventory item of the collection. See item sub-record for deta
 
 ## Item Sub-Record
 
+**Line 1**
+
 Description | Comments
 ---|---
 Item Type | The type of this inventory item. Can be error, tx, block or block_hash.
@@ -259,3 +261,42 @@ Item Hash | The hash of this inventory item.
 
 
 ## MemPool Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "mempool" command string. See header description for details.
+
+
+## MerkleBlock Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "merkleblock" command string. See header description for details.
+
+
+## NotFound Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "notfound" command string. See header description for details.
+Inventory Length | Number of items declared as not found.
+
+**Line 2**
+
+Description | Comments
+---|---
+Item 1 | First item declared as not found. See item sub-record for details.
+
+**...**
+
+**Line N+1**
+
+Description | Comments
+---|---
+Item N | Last item declared not found. See item sub-record for details.
