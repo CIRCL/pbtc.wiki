@@ -24,7 +24,7 @@ Command        | The record type given by the message command as defined in the 
 
 An address message provides the peer with a number of TCP addresses for other Bitcoin peers. It can contain anywhere between 1 and 1000 adresses. The corresponding command string is "addr".
 
-** Line 1 **
+#### Line 1
 
 Description | Comments
 -------------|--------------
