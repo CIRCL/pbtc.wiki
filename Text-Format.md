@@ -78,6 +78,7 @@ Transaction 1 | First transaction confirmed in the block. See transaction record
 **...**
 
 **Line N+2**
+
 Description | Comments
 ---|---
 Transaction N | Last transaction confirmed in the block. See transaction record description.
