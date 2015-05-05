@@ -148,6 +148,7 @@ Number of Items | Number of inventory items requested.
 **Line 2**
 
 Description | Comments
+---|---
 Inventory 1 Type | The type of the first inventory item being requested. Can be error, tx, block or filtered_block.
 Inventory 1 Hash | The hash of the first inventory item being requested.
 
