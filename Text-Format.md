@@ -321,7 +321,7 @@ Address N | The address associated with the last public key.
 
 Description | Comments
 ---|---
-Header | Header with the "ping" command string.
+Header | Header with the "ping" command string. See header description for details.
 Nonce | Nonce associated with this host (if static) or random nonce.
 
 
@@ -331,8 +331,18 @@ Nonce | Nonce associated with this host (if static) or random nonce.
 
 Description | Comments
 ---|---
-Header | Header with the "pong" command string.
+Header | Header with the "pong" command string. See header description for details.
 Nonce | Nonce associated with the previous ping (if conforming) or random nonce.
 
 
 ## Reject Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "reject" command string. See header description for details.
+Reject Code | The code for rejection as defined by the Bitcoin protocol.
+Reject Command | Command of the message that was rejected.
+Item Hash | Optional hash related to the item of message that was rejected.
+Reason | An optional text reason for rejection. Caution: might contain additional spaces.
