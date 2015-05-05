@@ -212,4 +212,4 @@ Header 1 | First header of the message. See header sub-record description.
 
 Description | Comments
 ---|---
-Header N | Last header of the messag. See header sub-record description.
+Header N | Last header of the message. See header sub-record description.
