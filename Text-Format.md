@@ -32,7 +32,7 @@ Header | Header with "addr" command string. See header description.
 Number of Addresses | Number of addresses received, from 1-1000 (protocol maximum).
 Address 1 | First address in IP:port format. IPv6 addresses are in the [IPv6]:port format. 
 ... | ...
-Address n | Last address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
+Address N | Last address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
 
 
 ## Alert Record
@@ -77,10 +77,10 @@ Transaction 1 | First transaction confirmed in the block. See transaction record
 
 **...**
 
-**Line n+2**
+**Line N+2**
 Description | Comments
 ---|---
-Transaction n | Last transaction confirmed in the block. See transaction record description.
+Transaction N | Last transaction confirmed in the block. See transaction record description.
 
 
 ## Filter Add Record
@@ -117,3 +117,18 @@ Header | Header with "filterload" command string. See header description.
 Description | Comments
 ---|---
 Header | Header with the "getaddr" command string. See header description.
+
+
+## Get Blocks Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "getblocks" command string. See header description.
+Stop Hash | Hash to stop search at in hexadecimal format.
+Number of Hashes | Number of block locator hashes.
+Block Locator Hash 1 | First block locator hash.
+... | ...
+Block Locator Hash N | Last block locator hash.
+
