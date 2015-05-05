@@ -386,3 +386,30 @@ Output 1 | The first output associated with the transaction. See Output Sub-Reco
 Description | Comments
 ---|---
 Output M | The last output associated with the transaction. See Output Sub-Record description for details.
+
+
+## VerAck Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "verack" command string. See header description for details.
+
+
+## Version Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "version" command string. See header description for details.
+Version | Bitcoin Protocol version used by the remote peer.
+Services | Services offered by the Bitcoin peer. Note: at this point, 0 means simple payment protocol node and 1 means full node. However, BitcoinJ always sets this to 0.
+Sent Timestamp | The UNIX timestamp that the remote node sent this message at. Can be used to detect offset/delay.
+Remote Address | Remote TCP address that the node claims to have sent this message from. Note: BitcoinJ always leaves this blank.
+Local Address | The local TCP address that the node claims to see us as. Note: BitcoinJ always leaves this blank.
+User Agent | User Agent string as defined by the Bitcoin Protocol.
+Block Height | The last block that this peer has seen and successfully verified.
+Relay | Whether the node wants to have transactions relayed to it. Note: this is used for SPV nodes.
+Nonce | The random nonce that is associated with this peer.
