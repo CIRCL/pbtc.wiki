@@ -49,7 +49,7 @@ Cancel | If the alert cancels a previous alert, this gives the ID.
 Expire | UNIX timestamp of the alert expiration.
 Minimum Version | Lowest Bitcoin Protocol Version affected by the alert.
 Maximum Version | Highest Bitcoin Protocol Version affected by the alert.
-Text | Double quote surrounded text string of the alert comment.
+Text | The text of the comment from the alert. Caution: it might contain additional spaces.
 
 
 ## Block Record
