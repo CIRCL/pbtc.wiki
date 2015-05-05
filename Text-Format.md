@@ -213,3 +213,14 @@ Header 1 | First header of the message. See header sub-record description.
 Description | Comments
 ---|---
 Header N | Last header of the message. See header sub-record description.
+
+
+## Input Sub-Record
+
+An input is, as per Bitcoin protocol, always the output of a previous transaction. The first outputs in a chain are always outputs from a freshly mined block. They have no inputs and as such, the chain always starts with outputs. In a transaction, an input is simply a reference to the output of a preceding transaction.
+
+Description | Comments
+---|---
+Transaction Hash | The hash of the preceding transaction containing the output.
+Output Index | The index of the output in the preceding transaction.
+Input Sequence | The sequence of the input. This is not used as of now, but could be used to replace inputs/transactions in the future.
