@@ -42,7 +42,7 @@ An alert message carries an alert signed by a core Bitcoin developer to the rele
 **Line 1**
 
 Description | Comments
------------|------------
+-------------|-----------
 Header | Header with "alert" command string. See header description.
 ID | Alert ID for later cancellation.
 Text | Double quote surrounded text string of the alert comment.
@@ -59,20 +59,20 @@ A block record contains a block header sub-message containing the block details,
 **Line 1**
 
 Description | Comments
---------------------------
+-------------|-----------
 Header | Header with "block" command string. See header description.
 Number of Transactions | The number of transactions following the block header.
 
 **Line 2**
 
 Description | Comments
------------------------
+-------------|-----------
 Block Header | Block header containing hash and other details. See block header sub-record description.
 
 **Line 3**
 
 Description | Comments
-------------------------
+-------------|-----------
 Transaction 1 | First transaction confirmed in the block. See transaction record description.
 
 **...**
@@ -80,5 +80,5 @@ Transaction 1 | First transaction confirmed in the block. See transaction record
 **Line n+2**
 
 Description | Comments
------------------------
+-------------|-----------
 Transaction n | Last transaction confirmed in the block. See transaction record description
