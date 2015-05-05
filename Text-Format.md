@@ -327,7 +327,7 @@ Nonce | Nonce associated with this host (if static) or random nonce.
 
 ## Pong Record
 
-**Line 2**
+**Line 1**
 
 Description | Comments
 ---|---
