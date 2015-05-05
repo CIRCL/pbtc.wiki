@@ -309,7 +309,7 @@ Item N | Last item declared not found. See item sub-record for details.
 Description | Comments
 ---|---
 Value | Amount of satoshi transferred in this output.
-Number of PKs | The number of public keys associated with the output. Note: this is zero for custom or complex scripts that could not be decoded.
+Number of public keys | The number of public keys associated with the output. Note: this is zero for custom or complex scripts that could not be decoded.
 Address 1 | The address associated with the first public key.
 ... | ...
 Address N | The address associated with the last public key.
