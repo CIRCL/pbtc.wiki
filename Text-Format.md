@@ -174,3 +174,18 @@ Number of Hashes | The number of block locator hashes to search for.
 Block Locator Hash 1 | The first block locator hash to look for.
 ... | ...
 Block Locator Hash N | The last block locator hash to look for.
+
+
+## Headers Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Version | The version of the protocol used for this block construction.
+Block Hash | The SHA hash of the block in hexadecimal format.
+Previous Hash | The hash of the block that this block is chained to.
+Merkle Root | The merkle root for this block.
+Mined Timestamp | The UNIX timestamp of when this block was mined.
+Difficulty | The calculated difficulty target of this block.
+Nonce | The nonce used to create the hash with necessary difficulty.
