@@ -23,6 +23,7 @@ Total size: 45 bytes
 ## Address Record
 
 Bytes | Type | Description | Comments
+---|---|---|---
 45 | (misc) | Header |Header with the 0 command code. See header description for details.
 2 | uint16 | Number of Addresses | The number of addresses sent with this address message.
 16 | [16]byte | IP Address 1 | The first IP address of the message.
