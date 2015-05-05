@@ -346,3 +346,43 @@ Reject Code | The code for rejection as defined by the Bitcoin protocol.
 Reject Command | Command of the message that was rejected.
 Item Hash | Optional hash related to the item of message that was rejected.
 Reason | An optional text reason for rejection. Caution: might contain additional spaces.
+
+
+## Transaction Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "tx" command string. See header description for details.
+Transaction Hash | Hash of the transaction.
+Number of Inputs | Number of inputs used in the transaction.
+Number of Outputs | Number of outputs used in the transaction.
+
+**Line 2**
+
+Description | Comments
+---|---
+Input 1 | The first input associated with the transaction. See Input Sub-Record description for details.
+
+**...**
+
+**Line N+1**
+
+Description | Comments
+---|---
+Input N | The last input associated with the transaction. See Input Sub-Record description for details.
+
+**Line N+2**
+
+Description | Comments
+---|---
+Output 1 | The first output associated with the transaction. See Output Sub-Record description for details.
+
+**...**
+
+**Line N+M+1**
+
+Description | Comments
+---|---
+Output M | The last output associated with the transaction. See Output Sub-Record description for details.
