@@ -75,6 +75,8 @@ Description | Comments
 ------------------------
 Transaction 1 | First transaction confirmed in the block. See transaction record description.
 
+**...**
+
 **Line n+2**
 
 Description | Comments
