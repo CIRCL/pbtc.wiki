@@ -14,8 +14,8 @@ Description | Comments
 -------------|-----------
 Date           | Date in YYYY-MM-DD format.
 Time           | Time in hh:mm:ss.sssssssss format.
-Offset         | Offset from UTC time in ±hhmm format.
-Timezone       | ISO designation of timezone.
+Offset         | Offset from the given timezone in ±hhmm format.
+Timezone       | ISO designation of the timezone.
 Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
 Local Address  | Local TCP address in IP:port format. IPv6 are in the [IPv6]:port format.
 Command        | The record type given by the message command as defined in the Bitcoin protocol.
