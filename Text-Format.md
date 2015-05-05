@@ -176,7 +176,7 @@ Block Locator Hash 1 | The first block locator hash to look for.
 Block Locator Hash N | The last block locator hash to look for.
 
 
-## Headers Record
+## Header Sub-Record
 
 **Line 1**
 
@@ -189,3 +189,27 @@ Merkle Root | The merkle root for this block.
 Mined Timestamp | The UNIX timestamp of when this block was mined.
 Difficulty | The calculated difficulty target of this block.
 Nonce | The nonce used to create the hash with necessary difficulty.
+
+
+## Headers Record
+
+**Line 1**
+
+Description | Comments
+---|---
+Header | Header with "headers" command string.
+Number of Headers | Number of block headers contained in the message.
+
+**Line 2**
+
+Description | Comments
+---|---
+Header 1 | First header of the message. See header sub-record description.
+
+**...**
+
+**Line N+1**
+
+Description | Comments
+---|---
+Header N | Last header of the messag. See header sub-record description.
