@@ -11,14 +11,14 @@ A sub-record is a record which only represents part of a received message. Examp
 ### Generic Header
 
 Description | Comments
--------------|-----------
-Date           | Date in YYYY-MM-DD format.
-Time           | Time in hh:mm:ss.sssssssss format.
-Offset         | Offset from the given timezone in ±hhmm format.
-Timezone       | ISO designation of the timezone.
+-|-
+Date | Date in YYYY-MM-DD format.
+Time | Time in hh:mm:ss.sssssssss format.
+Offset | Offset from the given timezone in ±hhmm format.
+Timezone | ISO designation of the timezone.
 Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
-Local Address  | Local TCP address in IP:port format. IPv6 are in the [IPv6]:port format.
-Command        | The record type given by the message command as defined in the Bitcoin protocol.
+Local Address | Local TCP address in IP:port format. IPv6 are in the [IPv6]:port format.
+Command | The record type given by the message command as defined in the Bitcoin protocol.
 
 ### Address Record
 
@@ -27,7 +27,7 @@ An address message provides the peer with a number of TCP addresses for other Bi
 **Line 1**
 
 Description | Comments
--------------|--------------
+-|-
 Header | Header with "addr" command string. See header description.
 Number of Addresses | Number of addresses received, from 1-1000 (protocol maximum).
 Address 1 | First address in IP:port format. IPv6 addresses are in the [IPv6]:port format. 
@@ -42,7 +42,7 @@ An alert message carries an alert signed by a core Bitcoin developer to the rele
 **Line 1**
 
 Description | Comments
--------------|-----------
+-|-
 Header | Header with "alert" command string. See header description.
 ID | Alert ID for later cancellation.
 Cancel | If the alert cancels a previous alert, this gives the ID.
@@ -57,32 +57,36 @@ Text | Double quote surrounded text string of the alert comment.
 A block record contains a block header sub-message containing the block details, as well as a list of all transactions confirmed by this block. With transaction numbers sometimes reaching several thousand, it can grow rather large in size. The corresponding command string is "block".
 
 **Line 1**
+
 Description | Comments
--------------|-----------
+-|-
 Header | Header with "block" command string. See header description.
 Number of Transactions | The number of transactions following the block header.
 
 **Line 2**
+
 Description | Comments
--------------|-----------
+-|-
 Block Header | Block header containing hash and other details. See block header sub-record description.
 
 **Line 3**
+
 Description | Comments
--------------|-----------
+-|-
 Transaction 1 | First transaction confirmed in the block. See transaction record description.
 
 **...**
 
 **Line n+2**
 Description | Comments
--------------|-----------
+-|-
 Transaction n | Last transaction confirmed in the block. See transaction record description.
 
 
 ### Filter Add Record
 
 **Line 1**
+
 Description | Comments
 -|-
 Header | Header with "filteradd" command string. See header description.
@@ -91,6 +95,7 @@ Header | Header with "filteradd" command string. See header description.
 ### Filter Clear Record
 
 **Line 1**
+
 Description | Comments
 -|-
 Header | Header with "filterclear" command string. See header description.
@@ -99,6 +104,7 @@ Header | Header with "filterclear" command string. See header description.
 ### Filter Load Record
 
 **Line 1**
+
 Description | Comments
 -|-
 Header | Header with "filterload" command string. See header description.
@@ -106,6 +112,7 @@ Header | Header with "filterload" command string. See header description.
 ### Get Address Record
 
 **Line 1**
+
 Description | Comments
 -|-
 Header | Header with the "getaddr" command string. See header description.
