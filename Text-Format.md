@@ -17,77 +17,69 @@ All record formats are described and explained in detail below.
 
 Description | Comments
 ---|---
-Date | Date in YYYY-MM-DD format.
-Time | Time in hh:mm:ss.sssssssss format.
-Offset | Offset from the given timezone in ±hhmm format.
-Timezone | ISO designation of the timezone.
+Command | The record type given by the message command string as defined by the Bitcoin protocol.
+Timestamp | Date, time and timezone given in RFC3339 format with nano second precision ("YYYY-MM-DDTHH:MM:ss.sssssssssZ±X:XX).
 Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
 Local Address | Local TCP address in IP:port format. IPv6 are in the [IPv6]:port format.
-Command | The record type given by the message command as defined in the Bitcoin protocol.
 
 
 ## Address Record
 
-An address message provides the peer with a number of TCP addresses for other Bitcoin peers. It can contain anywhere between 1 and 1000 adresses. The corresponding command string is "addr".
+The Address Record is a top level record for the Bitcoin addr message which transmits information about known peers over the network. Next to header information, it provides the number of included peer addresses as well as the addresses themselves. Depending on the Bitcoin protocol version, the addresses are given with their IP & port, the provided services and optionally a timestamp of last successful contact.
+
+As the number of addresses is variable and each sub-record contains more than one data item, they are provided after the first line with one address per line. The corresponding sub-record is called the Entry Record.
 
 **Line 1**
 
 Description | Comments
 ---|---
-Header | Header with "addr" command string. See header description.
+Header | Header with "addr" command string. See Record Header description.
 Number of Addresses | Number of addresses received, from 1-1000 (protocol maximum).
-Address 1 | First address in IP:port format. IPv6 addresses are in the [IPv6]:port format. 
-... | ...
-Address N | Last address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
+
+**Line 2+**
+
+Description | Comments
+---|---
+Entry Record N | Entry with the TCP address, service flag and timestamp. See Entry Record description.
 
 
 ## Alert Record
 
-An alert message carries an alert signed by a core Bitcoin developer to the relevant nodes. As our client does not contain the key for signature verification, this is not done. The corresponding command string is "alert".
+The Alert Record is a top level record that encodes an alert message on the Bitcoin network. Alert messages are used to warn users of bugs & exploits, blockchain forks, necessary updates and other crucial information. It is signed with a private key held by the core developers, with the public key being hard-coded into the Bitcoin core client. Our client does not do signature verification, but we still log all alerts.
 
 **Line 1**
 
 Description | Comments
 ---|---
-Header | Header with "alert" command string. See header description.
-ID | Alert ID for later cancellation.
-Cancel | If the alert cancels a previous alert, this gives the ID.
-Expire | UNIX timestamp of the alert expiration.
-Minimum Version | Lowest Bitcoin Protocol Version affected by the alert.
-Maximum Version | Highest Bitcoin Protocol Version affected by the alert.
-Text | The text of the comment from the alert. Caution: it might contain additional spaces.
+Header | Header with "alert" command string. See Record Header description.
+Version | The alert format version of this message.
+RelayUntil | The UNIX timestamp until which this alert should be relayed to other peers.
+Expiration | The UNIX timestamp after which the alert expires and is no longer valid.
+ID | The ID of this alert message.
+Cancel | An optional ID for a previous alert that should be canceled.
+MinVer | The minimum Bitcoin protocol version for this alert to apply.
+MaxVer | The maximum Bitcoin protocol version for this alert to apply.
+Priority | The priority of this alert as opposed to others, since usually only one applies at a time.
+SetCancel | A set of alert IDs that should be canceled by this message.
+SetSubVer | A set of subversion strings that this alert should apply to, in user agent format.
+Comment | A comment that goes with the alert but is not displayed to the end user.
+StatusBar | The alert text that will be displayed in the Bitcoin core client status bar.
+Reserved | Another string that is reserved for future use.
 
 
 ## Block Record
 
-A block record contains a block header sub-message containing the block details, as well as a list of all transactions confirmed by this block. With transaction numbers sometimes reaching several thousand, it can grow rather large in size. The corresponding command string is "block".
+The Block Record encodes a block message on the Bitcoin network that contains information about a block of the Bitcoin blockchain. It contains a header for the block as well as a list of all transactions.
+
+At this point, a Block Record records no information about the individual transactions included in the block. This will be changed once we have decided on an adequate format.
 
 **Line 1**
 
 Description | Comments
 ---|---
 Header | Header with "block" command string. See header description.
-Number of Transactions | The number of transactions following the block header.
-
-**Line 2**
-
-Description | Comments
----|---
-Block Header | Block header containing hash and other details. See block header sub-record description.
-
-**Line 3**
-
-Description | Comments
----|---
-Transaction 1 | First transaction confirmed in the block. See transaction record description.
-
-**...**
-
-**Line N+2**
-
-Description | Comments
----|---
-Transaction N | Last transaction confirmed in the block. See transaction record description.
+Block Header | The block header information carried by this block. As it is constant in size, we can include it on the first line. See Header Sub-Record description.
+Transaction Number | The number of transactions included in the block.
 
 
 ## FilterAdd Record
@@ -96,7 +88,7 @@ Transaction N | Last transaction confirmed in the block. See transaction record 
 
 Description | Comments
 ---|---
-Header | Header with "filteradd" command string. See header description.
+Header | Header with "filteradd" command string. See Record Header description.
 
 
 ## FilterClear Record
@@ -105,7 +97,7 @@ Header | Header with "filteradd" command string. See header description.
 
 Description | Comments
 ---|---
-Header | Header with "filterclear" command string. See header description.
+Header | Header with "filterclear" command string. See Record Header description.
 
 
 ## FilterLoad Record
@@ -114,7 +106,7 @@ Header | Header with "filterclear" command string. See header description.
 
 Description | Comments
 ---|---
-Header | Header with "filterload" command string. See header description.
+Header | Header with "filterload" command string. See Record Header description.
 
 
 ## GetAddress Record
@@ -123,7 +115,7 @@ Header | Header with "filterload" command string. See header description.
 
 Description | Comments
 ---|---
-Header | Header with the "getaddr" command string. See header description.
+Header | Header with the "getaddr" command string. See Record Header description.
 
 
 ## GetBlocks Record
@@ -132,12 +124,17 @@ Header | Header with the "getaddr" command string. See header description.
 
 Description | Comments
 ---|---
-Header | Header with "getblocks" command string. See header description.
+Header | Header with "getblocks" command string. See Record Header description.
 Stop Hash | Hash to stop search at in hexadecimal format.
 Number of Hashes | Number of block locator hashes.
-Block Locator Hash 1 | First block locator hash.
+
+**Line 2**
+
+Description | Comments
+---|---
+Block Locator Hash 1 | The first block locator hash of the message.
 ... | ...
-Block Locator Hash N | Last block locator hash.
+Block Locator Hash N | The last block locator hash of the message.
 
 
 ## GetData Record
