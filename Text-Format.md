@@ -20,7 +20,7 @@ Description | Comments
 Command | The record type given by the message command string as defined by the Bitcoin protocol.
 Timestamp | Date, time and timezone given in RFC3339 format with nano second precision ("YYYY-MM-DDTHH:MM:ss.sssssssssZ±X:XX).
 Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
-Local Address | Local TCP address in IP:port format. IPv6 are in the [IPv6]:port format.
+Local Address | Local TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
 
 
 ## Address Record
