@@ -1,8 +1,14 @@
-The text format for a record is usually a one-line entry using spaces as separator between items. It is optionally followed by a number of lines for relevant sub-records. If their number is variable, the count is indicated in the main record.
+The text format for a record is usually a one-line entry containing all the static data of the record. We define static data items as data items that will always be part of the record in a well-defined number. They are all to be found in the first line of the record with a space character separating the various items. Indicators about the variable part of the record are given as part of the first line, i.e. length or number of sub-records that follow.
 
-Main records represent a received message and describe the message meta-data before the actual message content. They always start with a timestamp of the record, followed by the remote TCP address, the local TCP address and the message type. The subsequent items provide information about the message content.
+The first line of a record always starts with a string giving the type of Bitcoin command encoded by this record, as defined by the Bitcoin protocol. It is followed by a timestamp, the remote TCP address and the local TCP address, as part of the record header. Every record line starts with these four items.
 
-A sub-record is a record which only represents part of a received message. Examples are inventory items, transaction inputs & outputs or block headers. They are located directly below their respective main record, one per line. They don't present the common main record header.
+Next to the static record items that follow the four items of the header, a record will contain one or more following rows to provide additional information on the record data. We call these lines sub-records. They always start with a space as the first character so that we can differentiate between top-level records and their children. There are two types of sub-records.
+
+The first type of sub-record is a list of simple one-string values. They are encoded into a simple line with a space as the first character, followed by all items of the sub-record separated by space. Records that only have this type of sub-record will usually have a fixed amount of total lines.
+
+The second type of sub-record is a more complexe list of sub-records that have several items of their own. They are encoded into one line per sub-record, with spaces separating the items of the sub-record on the respective line. Most of them have a static number of items per sub-record, but some more advanced ones have a variable number of strings to avoid creating sub-records of sub-records.
+
+All record formats are described and explained in detail below.
 
 
 # Record Types
