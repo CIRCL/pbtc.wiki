@@ -56,22 +56,49 @@ The Alert Record is a top level record that encodes an alert message on the Bitc
 
 **Line 1**
 
-Description | Comments
----|---
-Header | Header with "alert" command string. See Record Header description.
-Version | The alert format version of this message.
-RelayUntil | The UNIX timestamp until which this alert should be relayed to other peers.
-Expiration | The UNIX timestamp after which the alert expires and is no longer valid.
-ID | The ID of this alert message.
-Cancel | An optional ID for a previous alert that should be canceled.
-MinVer | The minimum Bitcoin protocol version for this alert to apply.
-MaxVer | The maximum Bitcoin protocol version for this alert to apply.
-Priority | The priority of this alert as opposed to others, since usually only one applies at a time.
-SetCancel | A set of alert IDs that should be canceled by this message.
-SetSubVer | A set of subversion strings that this alert should apply to, in user agent format.
-Comment | A comment that goes with the alert but is not displayed to the end user.
-StatusBar | The alert text that will be displayed in the Bitcoin core client status bar.
-Reserved | Another string that is reserved for future use.
+Count | Item | Description
+---|---|---
+4 | Header | Header with "alert" command string. See Record Header description.
+1 | Version | The alert format version of this message.
+1 | RelayUntil | The UNIX timestamp until which this alert should be relayed to other peers.
+1 | Expiration | The UNIX timestamp after which the alert expires and is no longer valid.
+1 | ID | The ID of this alert message.
+1 | Cancel | An optional ID for a previous alert that should be canceled.
+1 | MinVer | The minimum Bitcoin protocol version for this alert to apply.
+1 | MaxVer | The maximum Bitcoin protocol version for this alert to apply.
+1 | Priority | The priority of this alert as opposed to others, since usually only one applies at a time.
+1 | Cancel Set Count (N) | Number of IDs in the cancel set.
+1 | Subversion Set Count (M) | Number of version strings in the subversion set.
+
+**Line 2**
+
+Count | Item | Description
+---|---|---
+? | Comment | A string comment that goes with the alert but is not displayed to the end user.
+
+**Line 3**
+
+Count | Item | Description
+---|---|---
+? | StatusBar | The alert text that should be displayed to the user of the client.
+
+**Line 4**
+
+Count | Item | Description
+---|---|---
+? | Reserved | A string field reserved for future use.
+
+**Line 5**
+
+Count | Item | Description
+---|---|---
+N | Cancel Set | A space separated list of all IDs of the cancel set.
+
+**Line 6**
+
+Count | Item | Description
+---|---|---
+M | Subversion Set | A space separated list of all version strings of the subversion set.
 
 
 ## Block Record
