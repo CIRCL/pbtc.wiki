@@ -74,31 +74,31 @@ Count | Item | Description
 
 Count | Item | Description
 ---|---|---
-? | Comment | A string comment that goes with the alert but is not displayed to the end user.
+N | Cancel Set | A space separated list of all IDs of the cancel set.
 
 **Line 3**
 
 Count | Item | Description
 ---|---|---
-? | StatusBar | The alert text that should be displayed to the user of the client.
+M | Subversion Set | A space separated list of all version strings of the subversion set.
 
 **Line 4**
 
 Count | Item | Description
 ---|---|---
-? | Reserved | A string field reserved for future use.
+? | Comment | A string comment that goes with the alert but is not displayed to the end user.
 
 **Line 5**
 
 Count | Item | Description
 ---|---|---
-N | Cancel Set | A space separated list of all IDs of the cancel set.
+? | StatusBar | The alert text that should be displayed to the user of the client.
 
 **Line 6**
 
 Count | Item | Description
 ---|---|---
-M | Subversion Set | A space separated list of all version strings of the subversion set.
+? | Reserved | A string field reserved for future use.
 
 
 ## Block Record
@@ -109,51 +109,66 @@ It is followed by all the transaction details. As each transaction itself is var
 
 **Line 1**
 
-Description | Comments
----|---
-Header | Header with "block" command string. See header description.
-Block Header | The block header information carried by this block. See Header Sub-Record description.
-Transaction Number | The number of transactions included in the block.
+Count | Item | Description
+---|---|---
+4 | Header | Header with "block" command string. See header description.
+8 | Block Header | The block header information carried by this block. See Header Sub-Record description.
+1 | Transaction Count (N) | The number of transactions included in the block.
 
-**Line ?**
+**Line 2-?**
 
-Description | Comments
----|---
-Details 1 | The transaction details. See Details Sub-Record description.
+Count | Item | Description
+---|---|---
+? | Details 1 | The first transaction details. See Details Sub-Record description.
 
 **...**
 
-**Line ?**
+**Line ?-?**
 
-Item | Description
----|---
-Details N | The last transaction details. See Details Sub-Record description.
+Count | Item | Description
+---|---|---
+? | Details N | The last transaction details. See Details Sub-Record description.
 
 
 ## Details Sub-Record
 
 **Line 1**
 
-Item | Description
----|---
-Transaction Hash | The hash of the transaction. It is not transmitted but calculated.
-Inputs Length | The number of inputs for this transaction.
-Outputs Length | The number of outputs for this transaction.
+Count | Item | Description
+---|---|---
+1 | Transaction Hash | The hash of the transaction. It is not transmitted but calculated.
+1 | Input Count (N) | The number of inputs for this transaction.
+1 | Output Count (M) | The number of outputs for this transaction.
 
-**Line 2+**
+**Line 2**
 
-Description | Comments
----|---
-Input 1 | The details of the first input. See Input Sub-Record for details.
+Count | Item | Description
+---|---|---
+3 | Input 1 | The details of the first input. See Input Sub-Record for details.
+
+**...**
 
 **Line N+1**
 
-Description | Comments
----|---
-Input N | The details for the last input. See Input Sub-Record for details.
+Count | Item | Description
+---|---|---
+3 | Input N | The details for the last input. See Input Sub-Record for details.
 
-**
+**Line N+2**
 
+Count | Item | Description
+---|---|---
+4-19 | Output 1 | The details for the first output. See Output Sub-Record for details.
+
+**...**
+
+**Line N+M+1**
+
+Count | Item | Description
+---|---|---
+4-19 | Output M | The details for the last output. See Output Sub-Record for details.
+
+Description | Comment
 
 ## FilterAdd Record
 
