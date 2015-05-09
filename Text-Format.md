@@ -15,12 +15,12 @@ All record formats are described and explained in detail below.
 
 ## Record Header
 
-Description | Comments
----|---
-Command | The record type given by the message command string as defined by the Bitcoin protocol.
-Timestamp | Date, time and timezone given in RFC3339 format with nano second precision ("YYYY-MM-DDTHH:MM:ss.sssssssssZ±X:XX).
-Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
-Local Address | Local TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
+Count | Item | Description
+---|---|---
+1 | Command | The record type given by the message command string as defined by the Bitcoin protocol.
+1 | Timestamp | Date, time and timezone given in RFC3339 format with nano second precision ("YYYY-MM-DDTHH:MM:ss.sssssssssZ±X:XX).
+1 | Remote Address | Remote TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
+1 | Local Address | Local TCP address in IP:port format. IPv6 addresses are in the [IPv6]:port format.
 
 
 ## Address Record
@@ -31,17 +31,24 @@ As the number of addresses is variable and each sub-record contains more than on
 
 **Line 1**
 
-Description | Comments
----|---
-Header | Header with "addr" command string. See Record Header description.
-Number of Addresses | Number of addresses received, from 1-1000 (protocol maximum).
+Count | Item | Description
+---|---|---
+4 | Header | Header with "addr" command string. See Record Header description.
+1 | Address Count (N) | Number of addresses received, from 1-1000 (protocol maximum).
 
-**Line 2+**
+**Line 2**
 
-Description | Comments
----|---
-Entry Record N | Entry with the TCP address, service flag and timestamp. See Entry Record description.
+Count | Item | Description
+---|---|---
+3 | Address Entry 1 | First address entry. See Entry Sub-Record description.
 
+**...**
+
+**Line N+1**
+
+Count | Item | Description
+---|---|---
+3 | Address Entry N | Last address entry. See Entry Sub-Record description.
 
 ## Alert Record
 
@@ -71,15 +78,54 @@ Reserved | Another string that is reserved for future use.
 
 The Block Record encodes a block message on the Bitcoin network that contains information about a block of the Bitcoin blockchain. It contains a header for the block as well as a list of all transactions.
 
-At this point, a Block Record records no information about the individual transactions included in the block. This will be changed once we have decided on an adequate format.
+It is followed by all the transaction details. As each transaction itself is variable in line length, they have to be checked one by one for their respective size and we can't include the information on the first line.
 
 **Line 1**
 
 Description | Comments
 ---|---
 Header | Header with "block" command string. See header description.
-Block Header | The block header information carried by this block. As it is constant in size, we can include it on the first line. See Header Sub-Record description.
+Block Header | The block header information carried by this block. See Header Sub-Record description.
 Transaction Number | The number of transactions included in the block.
+
+**Line ?**
+
+Description | Comments
+---|---
+Details 1 | The transaction details. See Details Sub-Record description.
+
+**...**
+
+**Line ?**
+
+Item | Description
+---|---
+Details N | The last transaction details. See Details Sub-Record description.
+
+
+## Details Sub-Record
+
+**Line 1**
+
+Item | Description
+---|---
+Transaction Hash | The hash of the transaction. It is not transmitted but calculated.
+Inputs Length | The number of inputs for this transaction.
+Outputs Length | The number of outputs for this transaction.
+
+**Line 2+**
+
+Description | Comments
+---|---
+Input 1 | The details of the first input. See Input Sub-Record for details.
+
+**Line N+1**
+
+Description | Comments
+---|---
+Input N | The details for the last input. See Input Sub-Record for details.
+
+**
 
 
 ## FilterAdd Record
